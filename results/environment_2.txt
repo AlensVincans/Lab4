@@ -1,0 +1,4 @@
+Julia: 1.13.4
+CPU: znver3
+Logical CPUs: 16
+Julia threads: 2

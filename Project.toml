@@ -1,0 +1,20 @@
+name = "TrafficIntersection"
+uuid = "544f6e7e-613a-4c93-a8ee-c43db279cbc6"
+version = "0.1.0"
+
+[deps]
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+TwinSim = "8f2f2ac6-9a0f-4b36-bcf4-6fb8b7f9474d"
+
+[sources]
+TwinSim = {url = "https://github.com/rtu-lv/TwinSim.jl.git", rev = "6be311f4298d085ddce97cf0e22d6edb813b4dfe"}
+
+[compat]
+TwinSim = "0.2"
+julia = "1.12"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]
