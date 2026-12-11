@@ -1,0 +1,20 @@
+check,mode,expected,measured,ok
+V1 auto bilance visās izpildēs,visi,160.0,160.0,true
+V2 apkalpoto daļa pie 0,5x,A,0.95,0.993,true
+V2 apkalpoto daļa pie 0,5x,B,0.95,0.993,true
+V2 apkalpoto daļa pie 0,5x,C,0.95,0.992,true
+V2 apkalpoto daļa pie 0,5x,D,0.95,0.989,true
+V3 izbraukušie ciklā Z-D piesātinājumā,A,15.0,15.0,true
+V3 izbraukušie ciklā A-R piesātinājumā,A,15.0,15.0,true
+V3 izbraukušie ciklā Z-D piesātinājumā,B,20.0,20.0,true
+V3 izbraukušie ciklā A-R piesātinājumā,B,10.0,10.0,true
+V3 izbraukušie ciklā Z-D piesātinājumā,C,10.0,10.0,true
+V3 izbraukušie ciklā A-R piesātinājumā,C,20.0,20.0,true
+V3 izbraukušie ciklā Z-D piesātinājumā,D,23.0,23.0,true
+V3 izbraukušie ciklā A-R piesātinājumā,D,15.0,15.0,true
+V4 aizkave aug līdz ar intensitāti,A,1.0,1.0,true
+V4 aizkave aug līdz ar intensitāti,B,1.0,1.0,true
+V4 aizkave aug līdz ar intensitāti,C,1.0,1.0,true
+V4 aizkave aug līdz ar intensitāti,D,1.0,1.0,true
+V5 izbraukušie stundā pārslodzē = kapacitāte,A,843.75,847.0,true
+V5 rindas pieaugums stundā = pieprasījums - kapacitāte,A,229.75,226.5,true

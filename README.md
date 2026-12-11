@@ -4,7 +4,7 @@ Julia pakotne modelē vienu četru pieeju krustojumu un darbojas ar RTU TwinSim.
 
 ## Palaišana
 
-Pārbaudīts ar Julia 1.12.2. Komandas izpilda repozitorija saknes mapē.
+Pārbaudīts ar Julia 1.13 (rezultāti iegūti ar 1.13.3 un 1.13.4, skat. `results/*environment*.txt`). Komandas izpilda repozitorija saknes mapē.
 
 ```sh
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
@@ -48,3 +48,27 @@ python examples/plot_threads.py
 ```
 
 Izvēlies aparatūrai atbilstošu pavedienu skaitu. CSV, vides apraksti un grafiki tiek saglabāti `results/`. Skat. [metodiku](docs/paralela-izpilde.md). GPU atbalsts šajā papildinājumā nav realizēts.
+
+## Scenāriju salīdzinājums un validācija (Darija Rumjanceva)
+
+```sh
+julia --project=. --threads=4 examples/scenario_analysis.jl
+python examples/plot_scenarios.py
+```
+
+Skripts salīdzina četrus luksoforu režīmus (Z-D/A-R zaļais: A 30/30, B 40/20, C 20/40, D 45/30) pie četriem intensitātes līmeņiem (0,5x-2x no bāzes 540/480/360/360 auto/h), katru ar 10 seed vērtībām (1-10), 3600 soļi (1 h) katrā izpildē. Pēc tam tas veic validācijas pārbaudes: auto bilance, apkalpoto auto daļa zemā slodzē, izbraukušo skaits ciklā piesātinājumā (teorētiski ceil(zaļais/2)), aizkaves pieaugums līdz ar intensitāti un rindas pieaugums pārslodzē. Rezultātus ietekmē tikai seed vērtības, nevis pavedienu skaits.
+
+Rezultāti `results/`: `scenarios_runs.csv`, `scenarios_summary.csv`, `scenarios_recommendation.csv`, `validation.csv`, `scenarios_environment.txt`, `scenarios_delay.png`, `scenarios_queue.png`.
+
+## Digitālā dvīņa cikls (4. laboratorijas darbs)
+
+```sh
+julia --project=. examples/twin.jl
+python examples/plot_twin.py
+```
+
+Sensora dati ir **sintētiski** (`synthetic_series`, seed 42): ziemeļu pieejas stoplīnijas detektora skaitījums ik pēc 10 minūtēm vienā diennaktī (144 novērojumi) ar trokšņiem un trim ievietotām anomālijām: `Spike` (06:30), `Stuck` (09:00-13:00) un `LevelShift` (no 18:10). Modeļa ierašanās izmanto seed 7. Dvīnis katrā logā simulē 600 soļus, salīdzina simulēto un novēroto skaitu (atlikums), pie atlikuma virs 30 ziņo trauksmi, citādi pēc novērotās intensitātes automātiski izvēlas režīmu B vai D. Salīdzinājumam tā pati diena tiek simulēta ar fiksētu režīmu A.
+
+Rezultāti `results/twin/`: `observations.csv`, `twin_log.csv`, `twin_log_fixed_A.csv`, `metrics.csv`, `metrics_fixed_A.csv`, `threshold_sweep.csv`, `environment.txt`, `twin_detection.png`, `twin_decisions.png`.
+
+Grafikiem vajadzīgs `matplotlib` (`python -m pip install matplotlib`). Julia skripti grafiku bibliotēkas neizmanto, tāpēc CSV var iegūt arī vidē bez tām.
