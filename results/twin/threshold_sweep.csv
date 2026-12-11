@@ -1,0 +1,5 @@
+threshold,sigmas,false_positives,false_positive_rate,precision,recall,delay_spike,delay_stuck,delay_levelshift
+10.0,0.9,25,0.298,0.684,0.9,0,0,0
+20.0,1.81,9,0.107,0.839,0.783,0,8,0
+30.0,2.71,0,0.0,1.0,0.583,0,14,0
+45.0,4.06,0,0.0,1.0,0.317,0,20,3

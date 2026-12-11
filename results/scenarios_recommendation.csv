@@ -1,0 +1,5 @@
+demand,best_mode,green_ns,green_ew,delay_mean_s,x_ns,x_ew,oversaturated
+0.5,B,40,20,10.416,0.24,0.32,false
+1.0,B,40,20,12.271,0.48,0.64,false
+1.5,D,45,30,18.014,0.773,0.79,false
+2.0,D,45,30,80.164,1.03,1.053,true
