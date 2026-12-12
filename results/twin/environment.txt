@@ -1,5 +1,5 @@
-Julia: 1.13.3
-CPU: apple-m3
+Julia: 1.13.4
+CPU: znver3
 Seeds: data 42, model 7
 Threshold: 30.0
 Data: synthetic (synthetic_series)

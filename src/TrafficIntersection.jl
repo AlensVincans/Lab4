@@ -143,4 +143,6 @@ end
 include("scenarios.jl")
 export simulate_scenario, run_scenarios
 
+include("gpu.jl")
+
 end

@@ -1,6 +1,6 @@
-Julia: 1.13.3
-CPU: apple-m3
-Logical CPUs: 8
-Julia threads: 4
+Julia: 1.13.4
+CPU: znver3
+Logical CPUs: 16
+Julia threads: 1
 Seeds: 1:10
 Steps: 3600

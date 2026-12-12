@@ -3,13 +3,17 @@ uuid = "544f6e7e-613a-4c93-a8ee-c43db279cbc6"
 version = "0.1.0"
 
 [deps]
+CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
+KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 TwinSim = "8f2f2ac6-9a0f-4b36-bcf4-6fb8b7f9474d"
 
 [sources]
-TwinSim = {url = "https://github.com/rtu-lv/TwinSim.jl.git", rev = "6be311f4298d085ddce97cf0e22d6edb813b4dfe"}
+TwinSim = {rev = "6be311f4298d085ddce97cf0e22d6edb813b4dfe", url = "https://github.com/rtu-lv/TwinSim.jl.git"}
 
 [compat]
+CUDA = "5.11.3"
+KernelAbstractions = "0.9.48"
 TwinSim = "0.2"
 julia = "1.12"
 
